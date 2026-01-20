@@ -8,23 +8,9 @@ console.log("Hello World");
 const http = require("http");
 const url = require("url");
 
-const address = "http://www.sallyzoo.com/dog?name=bichonhavanais&fur=brown";
-let fullAddress = url.parse(address, true);
-/*
-console.log("Href:" + fullAddress.href);
-console.log("Host:" + fullAddress.host);
-console.log("Path:" + fullAddress.pathname);
-console.log("Search:" + fullAddress.search);
-*/
 http.createServer((req, res) => {
   res.writeHead(200, "All is Okie Dokie", { "Content-type": "text/html" })
-  const path = req.url;
-  let fullPath = url.parse(path, true);
-  let queries = fullPath.query;
-  let urlPath = fullPath.pathname;
-  console.log("Queries:", queries);
-  console.log(query.name);
-  if ((req.url === "/about") && (query.name === "bichonhavanais")) {
+  if (req.url === "/about") {
     res.write("<h1>This is the Aboutpage</h1>");
     res.write("<a href='/'>Go back</a>")
   } else {
